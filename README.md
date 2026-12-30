@@ -1,2 +1,54 @@
 # token-lens-lab
-LLM internals, sampling/logprobs, Pydantic v2 structured outputs, raw no-framework agent loop, context-window benchmarks, hallucination evals &amp; sub-billion SLM LoRA lab.
+
+Hands-on lab for LLM internals: sampling/logprobs, Pydantic v2 structured outputs, context-window benchmarks, raw no-framework agent loop, hallucination evals, and sub-billion SLM LoRA fine-tuning.
+
+Configured to run **locally with Ollama** (default: `llama3.2:3b`) via raw `httpx` — no heavy agent frameworks.
+
+## Roadmap
+
+- [x] **Step 1 (`sampling_lab.py`)** — Next-token prediction, temperature / top-p / top-k sweeps, logprobs, entropy & perplexity
+- [x] **Step 2 (`structured_outputs.py`)** — Raw JSON vs Pydantic retry vs native schema
+- [ ] **Step 3 (`context_lab.py`)** — Lost-in-the-middle & prefix/KV cache latency test
+- [ ] **Step 4 (`agent_loop.py`)** — Raw ReAct + tool-calling loop (no framework)
+- [ ] **Step 5 (`hallucination_eval.py`)** — Claim verification, abstention & pass^k
+- [ ] **Step 6 (`slm_lora_lab.py`)** — Sub-billion SLM (e.g. Qwen2.5-0.5B / SmolLM2) LoRA SFT
+
+## Quickstart (Local Ollama)
+
+1. Ensure Ollama is running and you have a small model pulled (already available: `llama3.2:3b`):
+   ```powershell
+   ollama list
+   # Optional smaller models for faster sweeps:
+   # ollama pull qwen2.5:0.5b
+   ```
+
+2. Create a virtual environment and install dependencies:
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -e ".[dev]"
+   ```
+
+3. Copy `.env.example` to `.env` if you want to override defaults:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+4. Run unit tests (mocked HTTP, fast):
+   ```powershell
+   pytest
+   ```
+
+5. Run **Step 1 (Sampling & Logprobs Lab)** against your local Ollama model:
+   ```powershell
+   python -m token_lens.sampling_lab --save
+   ```
+   Try a custom prompt or model:
+   ```powershell
+   python -m token_lens.sampling_lab --model llama3.2:3b --prompt "The capital of Japan is" --top-logprobs 8
+   ```
+
+6. Run **Step 2 (Structured Outputs Lab)** to compare raw JSON vs Pydantic retry vs native JSON Schema:
+   ```powershell
+   python -m token_lens.structured_outputs --save
+   ```

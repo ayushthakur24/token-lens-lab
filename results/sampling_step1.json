@@ -1,0 +1,107 @@
+{
+  "model": "llama3.2:3b",
+  "next_token_snapshot": {
+    "prompt": "The capital of France is",
+    "chosen_token": "Paris",
+    "chosen_prob": 0.9314,
+    "top_k_mass": 0.9959,
+    "entropy_nats": 0.2937,
+    "candidates": [
+      {
+        "token": "Paris",
+        "logprob": -0.0711,
+        "prob": 0.9314
+      },
+      {
+        "token": "...",
+        "logprob": -3.0418,
+        "prob": 0.0477
+      },
+      {
+        "token": "The",
+        "logprob": -4.4044,
+        "prob": 0.0122
+      },
+      {
+        "token": "the",
+        "logprob": -6.5338,
+        "prob": 0.0015
+      },
+      {
+        "token": "Par",
+        "logprob": -6.6031,
+        "prob": 0.0014
+      },
+      {
+        "token": "..",
+        "logprob": -7.259,
+        "prob": 0.0007
+      },
+      {
+        "token": "France",
+        "logprob": -7.473,
+        "prob": 0.0006
+      },
+      {
+        "token": "is",
+        "logprob": -7.6935,
+        "prob": 0.0005
+      }
+    ]
+  },
+  "sweep_prompt": "Write one vivid sentence describing a rainy night in Tokyo.",
+  "sweep_results": [
+    {
+      "preset": "greedy",
+      "options": {
+        "temperature": 0.0,
+        "num_predict": 32,
+        "seed": 42
+      },
+      "response": "As the rain poured down like a million tiny diamonds on the neon-drenched streets of Tokyo, the city's towering skyscrapers and bustling alleys were transformed",
+      "token_count": 32,
+      "mean_entropy_nats": 0.5593,
+      "perplexity": 1.4419
+    },
+    {
+      "preset": "low_temp",
+      "options": {
+        "temperature": 0.2,
+        "top_p": 0.9,
+        "num_predict": 32,
+        "seed": 42
+      },
+      "response": "As the rain poured down like a million tiny drumbeats on the neon-drenched streets of Tokyo, the city's towering skyscrapers and bustling alleys",
+      "token_count": 32,
+      "mean_entropy_nats": 0.5147,
+      "perplexity": 1.4035
+    },
+    {
+      "preset": "balanced",
+      "options": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "num_predict": 32,
+        "seed": 42
+      },
+      "response": "The rain-soaked streets of Tokyo glowed like a wet, neon oasis, as the soft patter of droplets on the pavement created a mesmerizing melody that",
+      "token_count": 32,
+      "mean_entropy_nats": 0.6379,
+      "perplexity": 1.9586
+    },
+    {
+      "preset": "creative",
+      "options": {
+        "temperature": 1.3,
+        "top_p": 0.95,
+        "top_k": 40,
+        "num_predict": 32,
+        "seed": 42
+      },
+      "response": "The rain-lashed streets of Tokyo glowed like a city within a dimly lit lantern, as the rhythmic patter of droplets against the pavement harmonized",
+      "token_count": 32,
+      "mean_entropy_nats": 0.6104,
+      "perplexity": 2.8178
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "model": "llama3.2:3b",
+  "summaries": [
+    {
+      "strategy": "raw_json",
+      "passed": 3,
+      "total": 3,
+      "pass_rate": 1.0,
+      "mean_attempts": 1.0,
+      "mean_latency_ms": 4833.7
+    },
+    {
+      "strategy": "pydantic_retry",
+      "passed": 3,
+      "total": 3,
+      "pass_rate": 1.0,
+      "mean_attempts": 1.0,
+      "mean_latency_ms": 1064.5
+    },
+    {
+      "strategy": "native_schema",
+      "passed": 3,
+      "total": 3,
+      "pass_rate": 1.0,
+      "mean_attempts": 1.0,
+      "mean_latency_ms": 1090.7
+    }
+  ],
+  "outcomes": [
+    {
+      "strategy": "raw_json",
+      "case_index": 0,
+      "valid": true,
+      "attempts": 1,
+      "latency_ms": 12391.84,
+      "error": null,
+      "parsed": {
+        "service": "Checkout API",
+        "severity": "critical",
+        "duration_minutes": 42,
+        "root_cause": "bad TLS certificate rotation",
+        "affected_regions": [
+          "us-east-1",
+          "eu-west-1"
+        ],
+        "customer_impact": true
+      },
+      "raw_output": "{\"service\": \"Checkout API\", \"severity\": \"critical\", \"duration_minutes\": 42, \"root_cause\": \"bad TLS certificate rotation\", \"affected_regions\": [\"us-east-1\", \"eu-west-1\"], \"customer_impact\": true}"
+    },
+    {
+      "strategy": "pydantic_retry",
+      "case_index": 0,
+      "valid": true,
+      "attempts": 1,
+      "latency_ms": 1182.26,
+      "error": null,
+      "parsed": {
+        "service": "Checkout API",
+        "severity": "critical",
+        "duration_minutes": 42,
+        "root_cause": "bad TLS certificate rotation",
+        "affected_regions": [
+          "us-east-1",
+          "eu-west-1"
+        ],
+        "customer_impact": true
+      },
+      "raw_output": "{\"service\": \"Checkout API\", \"severity\": \"critical\", \"duration_minutes\": 42, \"root_cause\": \"bad TLS certificate rotation\", \"affected_regions\": [\"us-east-1\", \"eu-west-1\"], \"customer_impact\": true}"
+    },
+    {
+      "strategy": "native_schema",
+      "case_index": 0,
+      "valid": true,
+      "attempts": 1,
+      "latency_ms": 1171.71,
+      "error": null,
+      "parsed": {
+        "service": "Checkout API",
+        "severity": "critical",
+        "duration_minutes": 42,
+        "root_cause": "bad TLS certificate rotation",
+        "affected_regions": [
+          "us-east-1",
+          "eu-west-1"
+        ],
+        "customer_impact": true
+      },
+      "raw_output": "{\"service\": \"Checkout API\", \"severity\": \"critical\", \"duration_minutes\": 42, \"root_cause\": \"bad TLS certificate rotation\", \"customer_impact\": true, \"affected_regions\": [\"us-east-1\", \"eu-west-1\"]}"
+    },
+    {
+      "strategy": "raw_json",
+      "case_index": 1,
+      "valid": true,
+      "attempts": 1,
+      "latency_ms": 979.13,
+      "error": null,
+      "parsed": {
+        "service": "billing-worker",
+        "severity": "low",
+        "duration_minutes": 15,
+        "root_cause": "Redis hit maxmemory",
+        "affected_regions": [],
+        "customer_impact": false
+      },
+      "raw_output": "{\"service\": \"billing-worker\", \"severity\": \"low\", \"duration_minutes\": 15, \"root_cause\": \"Redis hit maxmemory\", \"affected_regions\": [], \"customer_impact\": false}"
+    },
+    {
+      "strategy": "pydantic_retry",
+      "case_index": 1,
+      "valid": true,
+      "attempts": 1,
+      "latency_ms": 903.36,
+      "error": null,
+      "parsed": {
+        "service": "billing-worker",
+        "severity": "low",
+        "duration_minutes": 15,
+        "root_cause": "Redis hit maxmemory",
+        "affected_regions": [],
+        "customer_impact": false
+      },
+      "raw_output": "{\"service\": \"billing-worker\", \"severity\": \"low\", \"duration_minutes\": 15, \"root_cause\": \"Redis hit maxmemory\", \"affected_regions\": [], \"customer_impact\": false}"
+    },
+    {
+      "strategy": "native_schema",
+      "case_index": 1,
+      "valid": true,
+      "attempts": 1,
+      "latency_ms": 961.64,
+      "error": null,
+      "parsed": {
+        "service": "billing-worker",
+        "severity": "low",
+        "duration_minutes": 15,
+        "root_cause": "Redis hit maxmemory",
+        "affected_regions": [],
+        "customer_impact": false
+      },
+      "raw_output": "{\"service\": \"billing-worker\", \"severity\": \"low\", \"duration_minutes\": 15, \"root_cause\": \"Redis hit maxmemory\", \"customer_impact\": false, \"affected_regions\": []}"
+    },
+    {
+      "strategy": "raw_json",
+      "case_index": 2,
+      "valid": true,
+      "attempts": 1,
+      "latency_ms": 1130.24,
+      "error": null,
+      "parsed": {
+        "service": "Auth gateway",
+        "severity": "high",
+        "duration_minutes": 90,
+        "root_cause": "exhausted Postgres connection pool",
+        "affected_regions": [
+          "ap-south-1"
+        ],
+        "customer_impact": true
+      },
+      "raw_output": "{\"service\": \"Auth gateway\", \"severity\": \"high\", \"duration_minutes\": 90, \"root_cause\": \"exhausted Postgres connection pool\", \"affected_regions\": [\"ap-south-1\"], \"customer_impact\": true}"
+    },
+    {
+      "strategy": "pydantic_retry",
+      "case_index": 2,
+      "valid": true,
+      "attempts": 1,
+      "latency_ms": 1107.78,
+      "error": null,
+      "parsed": {
+        "service": "Auth gateway",
+        "severity": "high",
+        "duration_minutes": 90,
+        "root_cause": "exhausted Postgres connection pool",
+        "affected_regions": [
+          "ap-south-1"
+        ],
+        "customer_impact": true
+      },
+      "raw_output": "{\"service\": \"Auth gateway\", \"severity\": \"high\", \"duration_minutes\": 90, \"root_cause\": \"exhausted Postgres connection pool\", \"affected_regions\": [\"ap-south-1\"], \"customer_impact\": true}"
+    },
+    {
+      "strategy": "native_schema",
+      "case_index": 2,
+      "valid": true,
+      "attempts": 1,
+      "latency_ms": 1138.77,
+      "error": null,
+      "parsed": {
+        "service": "Auth gateway",
+        "severity": "high",
+        "duration_minutes": 90,
+        "root_cause": "exhausted Postgres connection pool",
+        "affected_regions": [
+          "ap-south-1"
+        ],
+        "customer_impact": false
+      },
+      "raw_output": "{\"service\": \"Auth gateway\", \"severity\": \"high\", \"duration_minutes\": 90, \"root_cause\": \"exhausted Postgres connection pool\", \"customer_impact\": false, \"affected_regions\": [\"ap-south-1\"]}"
+    }
+  ]
+}
