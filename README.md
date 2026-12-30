@@ -8,7 +8,7 @@ Configured to run **locally with Ollama** (default: `llama3.2:3b`) via raw `http
 
 - [x] **Step 1 (`sampling_lab.py`)** — Next-token prediction, temperature / top-p / top-k sweeps, logprobs, entropy & perplexity
 - [x] **Step 2 (`structured_outputs.py`)** — Raw JSON vs Pydantic retry vs native schema
-- [ ] **Step 3 (`context_lab.py`)** — Lost-in-the-middle & prefix/KV cache latency test
+- [x] **Step 3 (`context_lab.py`)** — Lost-in-the-middle & prefix/KV cache latency test
 - [ ] **Step 4 (`agent_loop.py`)** — Raw ReAct + tool-calling loop (no framework)
 - [ ] **Step 5 (`hallucination_eval.py`)** — Claim verification, abstention & pass^k
 - [ ] **Step 6 (`slm_lora_lab.py`)** — Sub-billion SLM (e.g. Qwen2.5-0.5B / SmolLM2) LoRA SFT
@@ -51,4 +51,9 @@ Configured to run **locally with Ollama** (default: `llama3.2:3b`) via raw `http
 6. Run **Step 2 (Structured Outputs Lab)** to compare raw JSON vs Pydantic retry vs native JSON Schema:
    ```powershell
    python -m token_lens.structured_outputs --save
+   ```
+
+7. Run **Step 3 (Context Window & KV Cache Lab)** to test lost-in-the-middle recall and prefix caching:
+   ```powershell
+   python -m token_lens.context_lab --save
    ```
