@@ -75,14 +75,20 @@ def tool_lookup_service_slo(service: str) -> str:
     return json.dumps(_SERVICE_SLOS[key])  # Return JSON string observation for the model.
 
 
-def tool_minutes_allowed_downtime(slo_percent: float, window_days: int = 30) -> str:
+# Small LLMs frequently serialize numeric tool arguments as strings (e.g. "99.95"
+# instead of 99.95) whenever the outer `tool_args` field is an untyped dict[str, Any].
+# Coercing and validating at the tool boundary (just like Pydantic does in production)
+# prevents unnecessary TypeError retry loops while still rejecting invalid values.
+def tool_minutes_allowed_downtime(slo_percent: float | str, window_days: int | str = 30) -> str:
     """Compute allowed downtime minutes for an SLO percentage over a window of days."""
-    if not (0.0 < slo_percent <= 100.0):
+    slo_value = float(slo_percent)  # Safely coerce numeric strings like "99.95" -> 99.95.
+    days_value = int(float(window_days))  # Safely coerce "30" or 30.0 -> 30.
+    if not (0.0 < slo_value <= 100.0):
         raise ValueError("slo_percent must be in (0, 100]")  # Validate numeric domain.
-    if window_days < 1:
+    if days_value < 1:
         raise ValueError("window_days must be >= 1")  # Reject non-positive windows.
-    total_minutes = window_days * 24 * 60  # Total minutes in the SLO window.
-    allowed = total_minutes * (1.0 - slo_percent / 100.0)  # Error budget in minutes.
+    total_minutes = days_value * 24 * 60  # Total minutes in the SLO window.
+    allowed = total_minutes * (1.0 - slo_value / 100.0)  # Error budget in minutes.
     return f"{round(allowed, 2)}"  # Return rounded minutes as string.
 
 

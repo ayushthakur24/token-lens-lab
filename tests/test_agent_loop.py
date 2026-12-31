@@ -38,6 +38,8 @@ def test_slo_and_downtime_tools() -> None:
     slo = json.loads(tool_lookup_service_slo("checkout-api"))
     assert slo["slo_percent"] == 99.95
     assert tool_minutes_allowed_downtime(99.95, 30) == "21.6"
+    # Small models often pass numeric tool args as strings; boundary coercion handles it.
+    assert tool_minutes_allowed_downtime("99.95", "30") == "21.6"
 
     with pytest.raises(ValueError):
         tool_lookup_service_slo("does-not-exist")
