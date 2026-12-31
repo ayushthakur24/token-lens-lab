@@ -1,0 +1,64 @@
+{
+  "preset": "qwen2.5-0.5b",
+  "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "sft_dataset_path": "data\\slm_sft_incidents.jsonl",
+  "sft_example_count": 4,
+  "rank_sweep": [
+    {
+      "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+      "total_params": 494032768,
+      "rank": 4,
+      "alpha": 8,
+      "scaling": 2.0,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "trainable_params": 270336,
+      "trainable_percent": 0.0547,
+      "adapter_size_mb_fp16": 0.516
+    },
+    {
+      "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+      "total_params": 494032768,
+      "rank": 8,
+      "alpha": 16,
+      "scaling": 2.0,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "trainable_params": 540672,
+      "trainable_percent": 0.1094,
+      "adapter_size_mb_fp16": 1.031
+    },
+    {
+      "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+      "total_params": 494032768,
+      "rank": 16,
+      "alpha": 32,
+      "scaling": 2.0,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "trainable_params": 1081344,
+      "trainable_percent": 0.2189,
+      "adapter_size_mb_fp16": 2.062
+    },
+    {
+      "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+      "total_params": 494032768,
+      "rank": 32,
+      "alpha": 64,
+      "scaling": 2.0,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "trainable_params": 2162688,
+      "trainable_percent": 0.4378,
+      "adapter_size_mb_fp16": 4.125
+    }
+  ]
+}
