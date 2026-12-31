@@ -10,7 +10,7 @@ Configured to run **locally with Ollama** (default: `llama3.2:3b`) via raw `http
 - [x] **Step 2 (`structured_outputs.py`)** — Raw JSON vs Pydantic retry vs native schema
 - [x] **Step 3 (`context_lab.py`)** — Lost-in-the-middle & prefix/KV cache latency test
 - [x] **Step 4 (`agent_loop.py`)** — Raw ReAct + tool-calling loop (no framework)
-- [ ] **Step 5 (`hallucination_eval.py`)** — Claim verification, abstention & pass^k
+- [x] **Step 5 (`hallucination_eval.py`)** — Claim verification, abstention & pass^k
 - [ ] **Step 6 (`slm_lora_lab.py`)** — Sub-billion SLM (e.g. Qwen2.5-0.5B / SmolLM2) LoRA SFT
 
 ## Quickstart (Local Ollama)
@@ -61,4 +61,9 @@ Configured to run **locally with Ollama** (default: `llama3.2:3b`) via raw `http
 8. Run **Step 4 (Raw ReAct Agent Loop)** to watch a zero-framework tool-calling agent solve a multi-step task:
    ```powershell
    python -m token_lens.agent_loop --save
+   ```
+
+9. Run **Step 5 (Hallucination & Reliability Lab)** for claim verification, abstention, and `pass@k` vs `pass^k`:
+   ```powershell
+   python -m token_lens.hallucination_eval --save
    ```
