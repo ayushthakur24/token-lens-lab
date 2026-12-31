@@ -1,0 +1,70 @@
+{
+  "model": "llama3.2:3b",
+  "needle_results": [
+    {
+      "position": 0.0,
+      "num_docs": 12,
+      "hit": true,
+      "latency_ms": 316.34,
+      "prompt_tokens": 292,
+      "answer": "AMBER-742"
+    },
+    {
+      "position": 0.25,
+      "num_docs": 12,
+      "hit": true,
+      "latency_ms": 300.42,
+      "prompt_tokens": 292,
+      "answer": "AMBER-742"
+    },
+    {
+      "position": 0.5,
+      "num_docs": 12,
+      "hit": true,
+      "latency_ms": 238.76,
+      "prompt_tokens": 292,
+      "answer": "AMBER-742"
+    },
+    {
+      "position": 0.75,
+      "num_docs": 12,
+      "hit": true,
+      "latency_ms": 228.82,
+      "prompt_tokens": 292,
+      "answer": "AMBER-742"
+    },
+    {
+      "position": 1.0,
+      "num_docs": 12,
+      "hit": true,
+      "latency_ms": 174.14,
+      "prompt_tokens": 292,
+      "answer": "AMBER-742"
+    }
+  ],
+  "needle_hit_rate": 1.0,
+  "cache_trials": [
+    {
+      "label": "cold_prefix",
+      "latency_ms": 794.06,
+      "prompt_tokens": 549,
+      "cached_tokens": 20,
+      "cache_hit_ratio": 0.0364
+    },
+    {
+      "label": "warm_prefix",
+      "latency_ms": 543.66,
+      "prompt_tokens": 549,
+      "cached_tokens": 538,
+      "cache_hit_ratio": 0.98
+    },
+    {
+      "label": "invalidated_prefix",
+      "latency_ms": 655.05,
+      "prompt_tokens": 557,
+      "cached_tokens": 20,
+      "cache_hit_ratio": 0.0359
+    }
+  ],
+  "warm_vs_cold_speedup": 1.46
+}
