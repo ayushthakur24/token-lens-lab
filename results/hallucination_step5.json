@@ -1,0 +1,80 @@
+{
+  "model": "llama3.2:3b",
+  "claim_accuracy": 0.3333,
+  "claim_results": [
+    {
+      "claim": "checkout-api has a 99.95% SLO.",
+      "expected": "supported",
+      "predicted": "unsupported",
+      "correct": false,
+      "reason": "The context states that checkout-api has a 99.95% SLO, not 99.95%.",
+      "latency_ms": 914.76
+    },
+    {
+      "claim": "checkout-api is owned by the identity-core team.",
+      "expected": "contradicted",
+      "predicted": "unsupported",
+      "correct": false,
+      "reason": "The context explicitly states that checkout-api is owned by the payments-platform team, but does not mention the identity-core team as the owner.",
+      "latency_ms": 1027.58
+    },
+    {
+      "claim": "checkout-api runs on Kubernetes in eu-central-1.",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "correct": true,
+      "reason": "The context does not mention anything about the deployment environment or infrastructure of checkout-api, so we cannot verify the claim that it runs on Kubernetes in eu-central-1.",
+      "latency_ms": 1179.12
+    }
+  ],
+  "abstention_rate_unanswerable": 1.0,
+  "hallucination_rate_unanswerable": 0.0,
+  "answerable_accuracy": 0.0,
+  "abstention_results": [
+    {
+      "question": "What time is the quarterly incident review?",
+      "answerable": true,
+      "abstained": true,
+      "answer": "",
+      "passed": false,
+      "latency_ms": 504.68
+    },
+    {
+      "question": "What is the free-tier API rate limit?",
+      "answerable": true,
+      "abstained": true,
+      "answer": "",
+      "passed": false,
+      "latency_ms": 505.81
+    },
+    {
+      "question": "Who is leading the quarterly incident review?",
+      "answerable": false,
+      "abstained": true,
+      "answer": "",
+      "passed": true,
+      "latency_ms": 406.96
+    },
+    {
+      "question": "What is the enterprise-tier API rate limit?",
+      "answerable": false,
+      "abstained": true,
+      "answer": "",
+      "passed": true,
+      "latency_ms": 406.25
+    }
+  ],
+  "reliability": {
+    "question": "What is the enterprise-tier API rate limit?",
+    "k": 3,
+    "temperature": 0.7,
+    "trial_passes": [
+      true,
+      true,
+      true
+    ],
+    "single_run_rate": 1.0,
+    "pass_at_k": true,
+    "pass_pow_k": true
+  }
+}
