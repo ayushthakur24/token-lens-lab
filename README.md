@@ -11,7 +11,7 @@ Configured to run **locally with Ollama** (default: `llama3.2:3b`) via raw `http
 - [x] **Step 3 (`context_lab.py`)** — Lost-in-the-middle & prefix/KV cache latency test
 - [x] **Step 4 (`agent_loop.py`)** — Raw ReAct + tool-calling loop (no framework)
 - [x] **Step 5 (`hallucination_eval.py`)** — Claim verification, abstention & pass^k
-- [ ] **Step 6 (`slm_lora_lab.py`)** — Sub-billion SLM (e.g. Qwen2.5-0.5B / SmolLM2) LoRA SFT
+- [x] **Step 6 (`slm_lora_lab.py`)** — Sub-billion SLM (e.g. Qwen2.5-0.5B / SmolLM2) LoRA SFT
 
 ## Quickstart (Local Ollama)
 
@@ -66,4 +66,12 @@ Configured to run **locally with Ollama** (default: `llama3.2:3b`) via raw `http
 9. Run **Step 5 (Hallucination & Reliability Lab)** for claim verification, abstention, and `pass@k` vs `pass^k`:
    ```powershell
    python -m token_lens.hallucination_eval --save
+   ```
+
+10. Run **Step 6 (Sub-Billion SLM LoRA Lab)** to compute exact LoRA parameter counts and generate the SFT dataset (`data/slm_sft_incidents.jsonl`):
+   ```powershell
+   python -m token_lens.slm_lora_lab --save
+   # Optional real PEFT training (needs GPU/CPU + .[lora]):
+   # pip install -e ".[lora]"
+   # python -m token_lens.slm_lora_lab --train --preset qwen2.5-0.5b --rank 8 --epochs 3
    ```
